@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backpressure Control Center</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Backpressure Control Center</h1>
+    <p>Realtime producer-consumer simulator with queue policies and overload behavior.</p>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <h2>Traffic Controls</h2>
+      <label>Producer msg/s
+        <input id="producer" type="range" min="20" max="1200" value="420" />
+      </label>
+      <label>Consumer msg/s
+        <input id="consumer" type="range" min="20" max="1200" value="360" />
+      </label>
+      <label>Buffer size
+        <input id="buffer" type="range" min="50" max="2000" value="500" />
+      </label>
+      <label>Overflow policy
+        <select id="policy">
+          <option value="drop-tail">Drop Tail</option>
+          <option value="drop-head">Drop Head</option>
+          <option value="sample-20">Sample 20%</option>
+        </select>
+      </label>
+      <div class="actions">
+        <button id="burst">Burst x2 for 5s</button>
+        <button id="reset">Reset</button>
+      </div>
+      <article class="stats">
+        <p>Queue depth: <strong id="depth">0</strong></p>
+        <p>Dropped msgs: <strong id="drops">0</strong></p>
+        <p>Avg queue latency: <strong id="latency">0 ms</strong></p>
+      </article>
+    </section>
+
+    <section class="panel monitor">
+      <h2>Flow Monitor</h2>
+      <canvas id="chart" width="820" height="320"></canvas>
+      <h3>Events</h3>
+      <ul id="events"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
